@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZARI & CO. // Premium Indian Heritage Boutique</title>
+    <!-- Tailwind Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'heritage-cream': '#F5F2E6',
+                        'heritage-sage': '#B2BEA7',
+                        'accent-terracotta': '#9A673E',
+                        'dark-earth': '#4A281A',
+                        'dark-earth-muted': '#6E5248',
+                        // Dark Mode Swatches
+                        'dark-bg': '#23120B',
+                        'dark-card': '#3B3E36',
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        display: ['Syne', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Playfair Display, Syne & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Syne:wght@700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-heritage-cream dark:bg-dark-bg text-dark-earth dark:text-heritage-cream font-sans antialiased min-h-screen flex flex-col relative transition-colors duration-300">
+
+    <!-- Global responsive Navigation Bar -->
+    <header class="sticky top-0 w-full bg-heritage-cream/95 dark:bg-dark-bg/95 backdrop-blur-md border-b border-dark-earth/10 dark:border-heritage-cream/10 z-50 transition-all duration-300">
+        <nav class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Mobile Menu Toggle -->
+            <button id="menu-toggle" class="md:hidden text-2xl text-dark-earth dark:text-heritage-cream" aria-label="Toggle Menu">☰</button>
+
+            <!-- Brand Logo (ZARI & CO. - Clean, Tracked-out uppercase Editorial) -->
+            <div class="nav-left">
+                <a href="#" id="nav-brand" class="font-serif text-3xl font-black tracking-[0.15em] text-dark-earth dark:text-heritage-cream hover:opacity-85 transition">ZARI & CO.</a>
+            </div>
+
+            <!-- Navigation Links -->
+            <div id="nav-links-container" class="hidden md:flex items-center space-x-10 font-sans text-xs font-bold uppercase tracking-[0.2em] text-dark-earth/95 dark:text-heritage-cream/95">
+                <a href="#" class="nav-link hover:text-accent-terracotta transition-all duration-300 active-link" data-filter="all">All Collections</a>
+                <a href="#" class="nav-link hover:text-accent-terracotta transition-all duration-300" data-filter="Men">Men</a>
+                <a href="#" class="nav-link hover:text-accent-terracotta transition-all duration-300" data-filter="Women">Women</a>
+                <a href="#" id="style-helper-trigger" class="hover:text-accent-terracotta transition-all duration-300 text-accent-terracotta">Style Helper</a>
+            </div>
+
+            <!-- Nav Action Panel -->
+            <div class="flex items-center space-x-6">
+                <!-- Search Icon bar -->
+                <div class="relative hidden sm:block">
+                    <input type="text" id="search-bar" placeholder="SEARCH HERITAGE..." class="bg-transparent border-b border-dark-earth/20 dark:border-heritage-cream/20 focus:border-accent-terracotta text-xs tracking-wider outline-none py-1 px-2 w-48 text-dark-earth dark:text-heritage-cream font-bold">
+                    <span class="absolute right-2 top-1 text-xs opacity-60 pointer-events-none text-dark-earth dark:text-heritage-cream">🔍</span>
+                </div>
+                <!-- Wishlist badge -->
+                <button id="wishlist-btn" class="hover:text-accent-terracotta transition relative text-dark-earth dark:text-heritage-cream" aria-label="Wishlist">
+                    <span class="text-xl">♡</span>
+                    <span id="wishlist-badge" class="absolute -top-2 -right-2 bg-accent-terracotta text-heritage-cream text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center hidden">0</span>
+                </button>
+                <!-- Theme Toggle Button -->
+                <button id="theme-toggle" class="hover:text-accent-terracotta transition relative flex items-center justify-center p-1 text-dark-earth dark:text-heritage-cream" aria-label="Toggle Theme">
+                    <!-- Sun Icon SVG (hidden in light mode, shown in dark mode) -->
+                    <svg id="theme-sun-icon" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+                    </svg>
+                    <!-- Moon Icon SVG (shown in light mode, hidden in dark mode) -->
+                    <svg id="theme-moon-icon" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                </button>
+                <!-- Cart Trigger badge -->
+                <button id="cart-btn" class="hover:text-accent-terracotta transition relative text-dark-earth dark:text-heritage-cream" aria-label="Shopping Cart">
+                    <span class="text-xl">🛒</span>
+                    <span id="cart-badge" class="absolute -top-2 -right-2 bg-dark-earth dark:bg-accent-terracotta text-heritage-cream text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </nav>
+        
+        <!-- Mobile Dropdown Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-dark-earth/5 dark:border-heritage-cream/10 bg-heritage-cream dark:bg-dark-bg px-6 py-4 flex flex-col space-y-4 font-sans text-xs font-bold uppercase tracking-widest text-dark-earth/80 dark:text-heritage-cream/80">
+            <a href="#" class="mobile-nav-link" data-filter="all">All Collections</a>
+            <a href="#" class="mobile-nav-link" data-filter="Men">Men</a>
+            <a href="#" class="mobile-nav-link" data-filter="Women">Women</a>
+            <a href="#" id="mobile-style-helper-trigger" class="text-accent-terracotta">Style Helper</a>
+            <div class="pt-2 border-t border-dark-earth/5 dark:border-heritage-cream/10 relative">
+                <input type="text" id="mobile-search-bar" placeholder="SEARCH HERITAGE..." class="bg-transparent border border-dark-earth/10 dark:border-heritage-cream/20 rounded-md text-xs tracking-wider outline-none py-2 px-3 w-full text-dark-earth dark:text-heritage-cream font-bold">
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Layout Section -->
+    <main class="flex-grow w-full max-w-7xl mx-auto px-6 py-10">
+
+        <!-- Product Catalog Screen -->
+        <section id="catalog-screen" class="space-y-8 animate-fade-in">
+            <!-- Catalog Header -->
+            <div class="border-b border-dark-earth/10 dark:border-heritage-cream/10 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <!-- Palace arch border detailing above header title -->
+                    <div class="w-16 h-8 border-t-2 border-l-2 border-r-2 border-double border-accent-terracotta/50 rounded-t-full mb-3 opacity-60"></div>
+                    <h1 class="font-serif text-5xl tracking-wide font-black text-dark-earth dark:text-heritage-cream">L'Édition Nouvelle</h1>
+                    <p class="text-dark-earth/70 dark:text-heritage-cream/70 text-xs tracking-[0.2em] uppercase mt-2">Traditional Indian Craftsmanship & Contemporary Indo-Western Silhouettes</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-xs uppercase tracking-wider text-dark-earth/80 dark:text-heritage-cream/85 font-bold">SORT BY:</span>
+                    <select id="sort-selector" class="bg-heritage-cream dark:bg-dark-card border-2 border-dark-earth dark:border-heritage-cream rounded-lg px-3 py-2 text-xs font-bold uppercase tracking-wider focus:outline-none focus:border-accent-terracotta cursor-pointer text-dark-earth dark:text-heritage-cream">
+                        <option value="featured">Featured Styles</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="rating-desc">Top Rated</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Sidebar Filters + Products Grid Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-10">
+                <!-- Advanced Deep Filters Sidebar (Palace Frame Style) -->
+                <aside class="space-y-8 lg:col-span-1 bg-heritage-cream dark:bg-dark-card border-2 border-dark-earth dark:border-heritage-cream rounded-[2rem] p-6 lg:block hidden h-fit" id="sidebar-filters">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-serif text-2xl font-black tracking-wide text-dark-earth dark:text-heritage-cream">FILTRES</h3>
+                        <button id="btn-clear-filters" class="text-[10px] text-dark-earth/60 dark:text-heritage-cream/60 hover:text-accent-terracotta uppercase tracking-widest font-bold">Clear All</button>
+                    </div>
+
+                    <!-- Category Filter -->
+                    <div class="space-y-3 border-t-2 border-dark-earth/10 dark:border-heritage-cream/10 pt-5">
+                        <h4 class="text-xs font-extrabold uppercase tracking-[0.18em] text-dark-earth dark:text-heritage-cream">Collections</h4>
+                        <div class="flex flex-col space-y-2.5 text-xs font-semibold text-dark-earth/70 dark:text-heritage-cream/70">
+                            <label class="flex items-center space-x-2.5 cursor-pointer hover:text-accent-terracotta transition-colors">
+                                <input type="checkbox" name="category" value="Royal Silks" class="accent-accent-terracotta rounded">
+                                <span>Royal Silks & Benarasi</span>
+                            </label>
+                            <label class="flex items-center space-x-2.5 cursor-pointer hover:text-accent-terracotta transition-colors">
+                                <input type="checkbox" name="category" value="Chikankari" class="accent-accent-terracotta rounded">
+                                <span>Chikankari Pastels</span>
+                            </label>
+                            <label class="flex items-center space-x-2.5 cursor-pointer hover:text-accent-terracotta transition-colors">
+                                <input type="checkbox" name="category" value="Contemporary Fusion" class="accent-accent-terracotta rounded">
+                                <span>Contemporary Fusion</span>
+                            </label>
+                            <label class="flex items-center space-x-2.5 cursor-pointer hover:text-accent-terracotta transition-colors">
+                                <input type="checkbox" name="category" value="Hand-Block Prints" class="accent-accent-terracotta rounded">
+                                <span>Hand-Block Prints</span>
+                            </label>
+                            <label class="flex items-center space-x-2.5 cursor-pointer hover:text-accent-terracotta transition-colors">
+                                <input type="checkbox" name="category" value="Heritage Accessories" class="accent-accent-terracotta rounded">
+                                <span>Heritage Accessories</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Deep Fabric Filter -->
+                    <div class="space-y-3 border-t-2 border-dark-earth/10 pt-5">
+                        <h4 class="text-xs font-extrabold uppercase tracking-[0.18em] text-dark-earth">Fabric</h4>
+                        <div class="flex flex-col space-y-2.5 text-xs font-semibold text-dark-earth/70">
+                            <label class="flex items-center space-x-2.5 cursor-pointer hover:text-accent-terracotta transition-colors">
+                                <input type="checkbox" name="fabric" value="Silk" class="accent-accent-terracotta rounded">
+                                <span>Handloom Silk</span>
+                            </label>
+                            <label class="flex items-center space-x-2.5 cursor-pointer hover:text-accent-terracotta transition-colors">
+                                <input type="checkbox" name="fabric" value="Linen" class="accent-accent-terracotta rounded">
+                                <span>Premium Linen</span>
+                            </label>
+                            <label class="flex items-center space-x-2.5 cursor-pointer hover:text-accent-terracotta transition-colors">
+                                <input type="checkbox" name="fabric" value="Organic Cotton" class="accent-accent-terracotta rounded">
+                                <span>Organic Cotton</span>
+                            </label>
+                            <label class="flex items-center space-x-2.5 cursor-pointer hover:text-accent-terracotta transition-colors">
+                                <input type="checkbox" name="fabric" value="Georgette" class="accent-accent-terracotta rounded">
+                                <span>Sheer Georgette</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Deep Craft Technique Filter -->
+                    <div class="space-y-3 border-t-2 border-dark-earth/10 pt-5">
+                        <h4 class="text-xs font-extrabold uppercase tracking-[0.18em] text-dark-earth">Craft Technique</h4>
+                        <div class="flex flex-col space-y-2.5 text-xs font-semibold text-dark-earth/70">
+                            <label class="flex items-center space-x-2.5 cursor-pointer hover:text-accent-terracotta transition-colors">
+                                <input type="checkbox" name="craft" value="Chikankari" class="accent-accent-terracotta rounded">
+                                <span>Lakhnavi Chikankari</span>
+                            </label>
+                            <label class="flex items-center space-x-2.5 cursor-pointer hover:text-accent-terracotta transition-colors">
+                                <input type="checkbox" name="craft" value="Block Print" class="accent-accent-terracotta rounded">
+                                <span>Dabu & Bagru Block Print</span>
+                            </label>
+                            <label class="flex items-center space-x-2.5 cursor-pointer hover:text-accent-terracotta transition-colors">
+                                <input type="checkbox" name="craft" value="Ajrakh" class="accent-accent-terracotta rounded">
+                                <span>Traditional Ajrakh</span>
+                            </label>
+                            <label class="flex items-center space-x-2.5 cursor-pointer hover:text-accent-terracotta transition-colors">
+                                <input type="checkbox" name="craft" value="Zardozi" class="accent-accent-terracotta rounded">
+                                <span>Royal Zardozi Embroidery</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Price Filter -->
+                    <div class="space-y-3 border-t-2 border-dark-earth/10 dark:border-heritage-cream/10 pt-5">
+                        <h4 class="text-xs font-extrabold uppercase tracking-[0.18em] text-dark-earth dark:text-heritage-cream">Price Range</h4>
+                        <div class="flex flex-col space-y-2">
+                            <input type="range" id="price-range" min="0" max="15000" value="15000" class="accent-accent-terracotta w-full h-1 bg-dark-earth/10 dark:bg-heritage-cream/10 rounded-lg cursor-pointer">
+                            <div class="flex items-center justify-between text-[11px] font-mono text-dark-earth/70 dark:text-heritage-cream/70">
+                                <span>₹0</span>
+                                <span id="price-range-val" class="font-bold text-dark-earth dark:text-heritage-cream">₹15,000</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Size Filter -->
+                    <div class="space-y-3 border-t-2 border-dark-earth/10 dark:border-heritage-cream/10 pt-5">
+                        <h4 class="text-xs font-extrabold uppercase tracking-[0.18em] text-dark-earth dark:text-heritage-cream">Select Size</h4>
+                        <div class="flex flex-wrap gap-2" id="size-filter-chips">
+                            <button class="size-chip border-2 border-dark-earth dark:border-heritage-cream/20 hover:border-accent-terracotta text-xs font-bold w-9 h-9 rounded flex items-center justify-center transition bg-heritage-cream dark:bg-dark-card text-dark-earth dark:text-heritage-cream" data-size="S">S</button>
+                            <button class="size-chip border-2 border-dark-earth dark:border-heritage-cream/20 hover:border-accent-terracotta text-xs font-bold w-9 h-9 rounded flex items-center justify-center transition bg-heritage-cream dark:bg-dark-card text-dark-earth dark:text-heritage-cream" data-size="M">M</button>
+                            <button class="size-chip border-2 border-dark-earth dark:border-heritage-cream/20 hover:border-accent-terracotta text-xs font-bold w-9 h-9 rounded flex items-center justify-center transition bg-heritage-cream dark:bg-dark-card text-dark-earth dark:text-heritage-cream" data-size="L">L</button>
+                            <button class="size-chip border-2 border-dark-earth dark:border-heritage-cream/20 hover:border-accent-terracotta text-xs font-bold w-9 h-9 rounded flex items-center justify-center transition bg-heritage-cream dark:bg-dark-card text-dark-earth dark:text-heritage-cream" data-size="XL">XL</button>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Mobile Filter Toggle Button -->
+                <div class="lg:hidden flex items-center justify-between w-full border-2 border-dark-earth rounded-2xl p-4 bg-heritage-cream">
+                    <button id="mobile-filter-trigger" class="text-xs font-bold uppercase tracking-wider flex items-center gap-2 text-dark-earth">
+                        <span>🎛️ SHOW FILTERS</span>
+                    </button>
+                    <span id="filtered-count" class="text-[10px] uppercase font-mono text-dark-earth/70 font-bold">24 STYLES</span>
+                </div>
+
+                <!-- Products Grid -->
+                <div class="lg:col-span-3 space-y-8">
+                    <!-- Product grid container -->
+                    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-10">
+                        <!-- Spawns dynamic product cards with skeleton loading logic -->
+                    </div>
+
+                    <!-- Load More Button for Pagination -->
+                    <div class="flex justify-center pt-8 pb-12" id="load-more-container">
+                        <button id="btn-load-more" class="bg-accent-terracotta hover:bg-dark-earth text-heritage-cream text-xs font-bold tracking-[0.2em] uppercase px-10 py-4 transition-all duration-300 rounded-xl border-2 border-dark-earth shadow-none">LOAD MORE STYLES</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Style Helper Screen (Hidden by Default) -->
+        <section id="style-helper-screen" class="hidden max-w-4xl mx-auto py-10 space-y-10 animate-fade-in">
+            <div class="text-center space-y-3 flex flex-col items-center">
+                <!-- Palace arch silhouette header icon -->
+                <div class="w-24 h-12 border-t border-l border-r border-double border-accent-terracotta/70 rounded-t-full mb-2 opacity-80"></div>
+                <h1 class="font-serif text-5xl font-black tracking-wide text-dark-earth uppercase">ZARI & CO. // style helper</h1>
+                <p class="text-dark-earth/70 text-xs tracking-[0.2em] uppercase font-bold">Take our curated questionnaire to discover your luxury uniform layout</p>
+            </div>
+
+            <!-- Quiz Steps Dashboard Container (Sage background, Dark earth border) -->
+            <div class="bg-heritage-sage border-2 border-dark-earth rounded-[2rem] overflow-hidden">
+                <!-- Step Progress bar tracker -->
+                <div class="h-2 bg-dark-earth/10 w-full relative">
+                    <div id="quiz-progress-bar" class="h-full bg-accent-terracotta transition-all duration-500" style="width: 33%"></div>
+                </div>
+
+                <div class="p-8 md:p-12 space-y-8">
+                    <!-- Wizard Header Step tag -->
+                    <div class="flex justify-between items-center text-[10px] font-mono font-bold tracking-widest uppercase text-dark-earth/80">
+                        <span id="quiz-step-title" class="font-extrabold">OCCASION PROFILE</span>
+                        <span id="quiz-step-counter">STEP 1 OF 3</span>
+                    </div>
+
+                    <!-- Step 1: Occasion selectors (Indian Theme) -->
+                    <div id="quiz-step-1" class="quiz-step active-quiz-step grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <button class="quiz-card p-6 border-2 border-dark-earth rounded-2xl text-left hover:bg-heritage-cream/20 transition duration-300 group bg-heritage-cream/40 text-dark-earth" data-key="occasion" data-value="festive">
+                            <span class="text-2xl group-hover:scale-110 inline-block transition">🪔</span>
+                            <h3 class="font-serif text-xl mt-4 font-extrabold tracking-wide text-dark-earth">Festive Soirée</h3>
+                            <p class="text-xs text-dark-earth-muted mt-2 leading-relaxed">Royal silks, handloom Benarasi sarees, and heavily embroidered luxury kurtas.</p>
+                        </button>
+                        <button class="quiz-card p-6 border-2 border-dark-earth rounded-2xl text-left hover:bg-heritage-cream/20 transition duration-300 group bg-heritage-cream/40 text-dark-earth" data-key="occasion" data-value="sangeet">
+                            <span class="text-2xl group-hover:scale-110 inline-block transition">🥁</span>
+                            <h3 class="font-serif text-xl mt-4 font-extrabold tracking-wide text-dark-earth">Mehendi & Sangeet</h3>
+                            <p class="text-xs text-dark-earth-muted mt-2 leading-relaxed">Flowing pastels, Lakhnavi Chikankari Anarkalis, and sheer matching overlays.</p>
+                        </button>
+                        <button class="quiz-card p-6 border-2 border-dark-earth rounded-2xl text-left hover:bg-heritage-cream/20 transition duration-300 group bg-heritage-cream/40 text-dark-earth" data-key="occasion" data-value="casual">
+                            <span class="text-2xl group-hover:scale-110 inline-block transition">☕</span>
+                            <h3 class="font-serif text-xl mt-4 font-extrabold tracking-wide text-dark-earth">Casual Desi Chic</h3>
+                            <p class="text-xs text-dark-earth-muted mt-2 leading-relaxed">Organic hand-block print cotton dresses, tiered skirts, and comfortable fusion co-ords.</p>
+                        </button>
+                        <button class="quiz-card p-6 border-2 border-dark-earth rounded-2xl text-left hover:bg-heritage-cream/20 transition duration-300 group bg-heritage-cream/40 text-dark-earth" data-key="occasion" data-value="office">
+                            <span class="text-2xl group-hover:scale-110 inline-block transition">💼</span>
+                            <h3 class="font-serif text-xl mt-4 font-extrabold tracking-wide text-dark-earth">Office Heritage</h3>
+                            <p class="text-xs text-dark-earth-muted mt-2 leading-relaxed">Indo-Western blazer kurtis, sharp tailored trousers, and minimal linen fusion fits.</p>
+                        </button>
+                    </div>
+
+                    <!-- Step 2: Fit preferences -->
+                    <div id="quiz-step-2" class="quiz-step hidden grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <button class="quiz-card p-6 border-2 border-dark-earth rounded-2xl text-center hover:bg-heritage-cream/20 transition duration-300 bg-heritage-cream/40 text-dark-earth" data-key="fit" data-value="slim">
+                            <div class="h-16 w-16 mx-auto flex items-center justify-center text-3xl">👗</div>
+                            <h3 class="font-serif text-lg font-extrabold tracking-wide mt-4 text-dark-earth">Slim Fit</h3>
+                            <p class="text-[11px] text-dark-earth-muted mt-2">Structured, form-fitting elegant tailoring.</p>
+                        </button>
+                        <button class="quiz-card p-6 border-2 border-dark-earth rounded-2xl text-center hover:bg-heritage-cream/20 transition duration-300 bg-heritage-cream/40 text-dark-earth" data-key="fit" data-value="regular">
+                            <div class="h-16 w-16 mx-auto flex items-center justify-center text-3xl">👘</div>
+                            <h3 class="font-serif text-lg font-extrabold tracking-wide mt-4 text-dark-earth">Regular Fit</h3>
+                            <p class="text-[11px] text-dark-earth-muted mt-2">Classic, fluid silhouette drapes.</p>
+                        </button>
+                        <button class="quiz-card p-6 border-2 border-dark-earth rounded-2xl text-center hover:bg-heritage-cream/20 transition duration-300 bg-heritage-cream/40 text-dark-earth" data-key="fit" data-value="oversized">
+                            <div class="h-16 w-16 mx-auto flex items-center justify-center text-3xl">🥋</div>
+                            <h3 class="font-serif text-lg font-extrabold tracking-wide mt-4 text-dark-earth">Oversized / Relaxed</h3>
+                            <p class="text-[11px] text-dark-earth-muted mt-2">Contemporary volumes, elegant lounge flow.</p>
+                        </button>
+                    </div>
+
+                    <!-- Step 3: Color profiles -->
+                    <div id="quiz-step-3" class="quiz-step hidden grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <button class="quiz-card p-6 border-2 border-dark-earth rounded-2xl text-center hover:bg-heritage-cream/20 transition duration-300 bg-heritage-cream/40 text-dark-earth" data-key="color" data-value="neutrals">
+                            <div class="flex justify-center space-x-1.5 mb-4">
+                                <span class="w-5 h-5 rounded-full bg-[#F5F2E6] border border-black/10"></span>
+                                <span class="w-5 h-5 rounded-full bg-[#E5DCD0] border border-black/10"></span>
+                                <span class="w-5 h-5 rounded-full bg-[#FCE4D6] border border-black/10"></span>
+                            </div>
+                            <h3 class="font-serif text-lg font-extrabold tracking-wide text-dark-earth">Minimalist Neutrals</h3>
+                            <p class="text-[11px] text-dark-earth-muted mt-2">Warm pastel peach, soft ivory, and warm beige.</p>
+                        </button>
+                        <button class="quiz-card p-6 border-2 border-dark-earth rounded-2xl text-center hover:bg-heritage-cream/20 transition duration-300 bg-heritage-cream/40 text-dark-earth" data-key="color" data-value="earthy">
+                            <div class="flex justify-center space-x-1.5 mb-4">
+                                <span class="w-5 h-5 rounded-full bg-[#D2E7D6] border border-black/10"></span>
+                                <span class="w-5 h-5 rounded-full bg-[#8FBC8F] border border-black/10"></span>
+                                <span class="w-5 h-5 rounded-full bg-[#CD7F32] border border-black/10"></span>
+                            </div>
+                            <h3 class="font-serif text-lg font-extrabold tracking-wide text-dark-earth">Bold & Earthy</h3>
+                            <p class="text-[11px] text-dark-earth-muted mt-2">Sage pastels, muted greens, and soft terracotta.</p>
+                        </button>
+                        <button class="quiz-card p-6 border-2 border-dark-earth rounded-2xl text-center hover:bg-heritage-cream/20 transition duration-300 bg-heritage-cream/40 text-dark-earth" data-key="color" data-value="monochrome">
+                            <div class="flex justify-center space-x-1.5 mb-4">
+                                <span class="w-5 h-5 rounded-full bg-[#4A281A] border border-black/10"></span>
+                                <span class="w-5 h-5 rounded-full bg-[#E8DEF8] border border-black/10"></span>
+                                <span class="w-5 h-5 rounded-full bg-[#FFFFFF] border border-black/10"></span>
+                            </div>
+                            <h3 class="font-serif text-lg font-extrabold tracking-wide text-dark-earth">Monochrome & Pastel</h3>
+                            <p class="text-[11px] text-dark-earth-muted mt-2">Soft lavender pastels, charcoal ochre, and white.</p>
+                        </button>
+                    </div>
+
+                    <!-- Step 4: Result display screen (Redesigned Editorial Layout) -->
+                    <div id="quiz-result" class="quiz-step hidden space-y-12">
+                        <div class="text-center space-y-3 flex flex-col items-center">
+                            <div class="text-accent-terracotta text-2xl">✨</div>
+                            <!-- Editorial Headings -->
+                            <h3 class="font-serif text-4xl font-black tracking-wide text-dark-earth">Your Curated Outfit Look</h3>
+                            <p class="text-accent-terracotta text-xs uppercase tracking-[0.25em] font-bold">A cohesive Pinterest-viral heritage set matching your aesthetic</p>
+                        </div>
+
+                        <!-- Result product list -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-8" id="quiz-outfit-container">
+                            <!-- Matched product cards spawn here -->
+                        </div>
+
+                        <!-- Bundle checkout trigger button -->
+                        <div class="pt-8 border-t-2 border-dark-earth/10 dark:border-heritage-cream/10 flex flex-col sm:flex-row items-center justify-between gap-6 bg-heritage-cream dark:bg-dark-card p-6 rounded-2xl border-2 border-dark-earth dark:border-heritage-cream shadow-none">
+                            <div class="space-y-1">
+                                <span class="text-[10px] uppercase tracking-[0.2em] text-dark-earth/70 dark:text-heritage-cream/70 font-extrabold">CURATED BUNDLE PRICE</span>
+                                <div id="quiz-bundle-price" class="font-serif text-3xl font-black text-accent-terracotta">₹0</div>
+                            </div>
+                            <!-- High converting bundle button -->
+                            <button id="btn-quiz-add-bundle" class="bg-accent-terracotta hover:bg-dark-earth dark:hover:bg-heritage-cream dark:hover:text-dark-earth text-heritage-cream text-xs font-bold tracking-[0.2em] uppercase px-10 py-5 w-full sm:w-auto transition-all duration-300 rounded-xl border-2 border-dark-earth dark:border-heritage-cream shadow-none">Add This Entire Look to Cart</button>
+                        </div>
+                    </div>
+
+                    <!-- Wizard Navigation Footer -->
+                    <div class="flex justify-between items-center border-t-2 border-dark-earth/10 dark:border-heritage-cream/10 pt-6" id="quiz-navigation">
+                        <button id="btn-quiz-back" class="text-xs font-bold tracking-widest uppercase text-dark-earth/60 dark:text-heritage-cream/65 hover:text-dark-earth dark:hover:text-heritage-cream disabled:opacity-20" disabled>BACK</button>
+                        <button id="btn-quiz-next" class="text-xs font-bold tracking-widest uppercase text-accent-terracotta hover:text-dark-earth dark:hover:text-heritage-cream disabled:opacity-20" disabled>NEXT STEP</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Slide-Out Shopping Cart Drawer -->
+    <div id="cart-drawer-overlay" class="fixed inset-0 bg-black/40 z-[100] backdrop-blur-sm hidden animate-fade-in"></div>
+    <div id="cart-drawer" class="fixed top-0 right-[-100%] w-full max-w-[450px] h-full bg-heritage-cream dark:bg-dark-bg border-l-2 border-dark-earth dark:border-l-heritage-cream z-[110] flex flex-col transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)]">
+        <!-- Cart Drawer Header -->
+        <div class="p-6 border-b-2 border-dark-earth/10 dark:border-heritage-cream/10 flex justify-between items-center bg-heritage-cream dark:bg-dark-bg">
+            <div class="flex items-center space-x-2">
+                <span class="text-lg">🛒</span>
+                <h2 class="font-serif text-xl font-black tracking-wide text-dark-earth dark:text-heritage-cream">MY WARDROBE</h2>
+            </div>
+            <button id="btn-cart-close" class="text-2xl text-dark-earth dark:text-heritage-cream opacity-60 hover:opacity-100 transition">&times;</button>
+        </div>
+
+        <!-- Cart Drawer Body -->
+        <div class="flex-grow p-6 overflow-y-auto" id="cart-drawer-body">
+            <!-- Dynamic Cart Items list -->
+            <div id="cart-drawer-items" class="space-y-6">
+                <!-- Cart list cards spawn here -->
+            </div>
+
+            <!-- Fallback Empty State -->
+            <div id="cart-empty-state" class="hidden flex flex-col items-center justify-center py-20 text-center space-y-4">
+                <div class="text-5xl opacity-40">🧥</div>
+                <h3 class="font-serif text-xl font-bold tracking-wide text-dark-earth dark:text-heritage-cream">Digital Wardrobe is Empty</h3>
+                <p class="text-xs text-dark-earth/70 dark:text-heritage-cream/70 max-w-[250px] leading-relaxed font-semibold">Add premium styles from our catalog to construct your capsule wardrobe.</p>
+                <button id="btn-cart-shop" class="border-2 border-dark-earth dark:border-heritage-cream text-dark-earth dark:text-heritage-cream text-[10px] font-bold tracking-[0.2em] uppercase px-6 py-3 hover:bg-dark-earth dark:hover:bg-heritage-cream hover:text-heritage-cream dark:hover:text-dark-bg transition rounded-lg">EXPLORE STYLES</button>
+            </div>
+        </div>
+
+        <!-- Cart Drawer Footer -->
+        <div class="p-6 border-t-2 border-dark-earth/10 dark:border-heritage-cream/10 bg-heritage-cream dark:bg-dark-bg" id="cart-drawer-footer">
+            <div class="space-y-3 font-bold text-xs text-dark-earth/70 dark:text-heritage-cream/70 mb-6">
+                <div class="flex justify-between">
+                    <span>SUBTOTAL:</span>
+                    <span id="cart-calc-subtotal" class="font-mono text-dark-earth dark:text-heritage-cream font-bold">₹0</span>
+                </div>
+                <div class="flex justify-between">
+                    <span>VALET SHIPPING:</span>
+                    <span id="cart-calc-shipping" class="font-mono text-green-600 font-extrabold uppercase">FREE</span>
+                </div>
+                <div class="flex justify-between text-sm border-t-2 border-dark-earth/10 dark:border-heritage-cream/10 pt-3 font-extrabold text-dark-earth dark:text-heritage-cream">
+                    <span>TOTAL ESTIMATED:</span>
+                    <span id="cart-calc-total" class="font-mono text-accent-terracotta font-black text-base">₹0</span>
+                </div>
+            </div>
+            <button id="btn-drawer-checkout" class="w-full bg-accent-terracotta hover:bg-dark-earth dark:hover:bg-heritage-cream dark:hover:text-dark-bg text-heritage-cream text-xs font-bold tracking-[0.2em] uppercase py-4 transition-all duration-300 rounded-xl border-2 border-dark-earth dark:border-heritage-cream shadow-none">PROCEED TO SECURE CHECKOUT</button>
+        </div>
+    </div>
+
+    <!-- Complete Multi-step Checkout System Modal -->
+    <div id="checkout-modal" class="fixed inset-0 bg-black/60 z-[200] backdrop-blur-md hidden items-center justify-center p-4">
+        <div class="bg-heritage-cream dark:bg-dark-bg border-2 border-dark-earth dark:border-heritage-cream rounded-[2rem] w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col relative animate-fade-in">
+            <!-- Modal Close -->
+            <button id="btn-checkout-close" class="absolute top-4 right-4 text-2xl text-dark-earth/60 dark:text-heritage-cream/60 hover:text-dark-earth dark:hover:text-heritage-cream">&times;</button>
+            
+            <div class="grid grid-cols-1 md:grid-cols-5 h-full max-h-[90vh] overflow-hidden">
+                <!-- Left: Forms Wizard -->
+                <div class="md:col-span-3 p-8 md:p-10 flex flex-col justify-between overflow-y-auto">
+                    <!-- Progress Header -->
+                    <div class="flex justify-between border-b-2 border-dark-earth/10 dark:border-heritage-cream/10 pb-4 mb-8 text-[10px] font-mono font-bold tracking-widest text-dark-earth/70 dark:text-heritage-cream/70">
+                        <span class="checkout-tab active-checkout-tab" id="tab-checkout-1">1. DELIVERY</span>
+                        <span class="checkout-tab" id="tab-checkout-2">2. SECURE PAYMENT</span>
+                        <span class="checkout-tab" id="tab-checkout-3">3. ORDER REVIEW</span>
+                    </div>
+
+                    <!-- Step 1: Shipping Form -->
+                    <form id="checkout-step-1" class="checkout-step active-checkout-step space-y-4">
+                        <h3 class="font-serif text-2xl font-black tracking-wide text-dark-earth dark:text-heritage-cream">Shipping Credentials</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="flex flex-col space-y-1">
+                                <label class="text-[9px] font-extrabold uppercase tracking-wider text-dark-earth/70 dark:text-heritage-cream/70">FULL NAME</label>
+                                <input type="text" id="chk-name" required placeholder="E.g., Pierre Balmain" class="bg-heritage-cream border-2 border-dark-earth/20 rounded-md p-3 text-xs outline-none focus:border-accent-terracotta text-dark-earth font-bold dark:bg-dark-card dark:border-heritage-cream/20 dark:text-heritage-cream">
+                            </div>
+                            <div class="flex flex-col space-y-1">
+                                <label class="text-[9px] font-extrabold uppercase tracking-wider text-dark-earth/70 dark:text-heritage-cream/70">EMAIL</label>
+                                <input type="email" id="chk-email" required placeholder="pierre@atelier.com" class="bg-heritage-cream border-2 border-dark-earth/20 rounded-md p-3 text-xs outline-none focus:border-accent-terracotta text-dark-earth font-bold dark:bg-dark-card dark:border-heritage-cream/20 dark:text-heritage-cream">
+                            </div>
+                        </div>
+                        <div class="flex flex-col space-y-1">
+                            <label class="text-[9px] font-extrabold uppercase tracking-wider text-dark-earth/70 dark:text-heritage-cream/70">STREET ADDRESS</label>
+                            <input type="text" id="chk-address" required placeholder="75 Champs-Élysées" class="bg-heritage-cream border-2 border-dark-earth/20 rounded-md p-3 text-xs outline-none focus:border-accent-terracotta text-dark-earth font-bold dark:bg-dark-card dark:border-heritage-cream/20 dark:text-heritage-cream">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="flex flex-col space-y-1">
+                                <label class="text-[9px] font-extrabold uppercase tracking-wider text-dark-earth/70 dark:text-heritage-cream/70">CITY</label>
+                                <input type="text" id="chk-city" required placeholder="Paris" class="bg-heritage-cream border-2 border-dark-earth/20 rounded-md p-3 text-xs outline-none focus:border-accent-terracotta text-dark-earth font-bold dark:bg-dark-card dark:border-heritage-cream/20 dark:text-heritage-cream">
+                            </div>
+                            <div class="flex flex-col space-y-1">
+                                <label class="text-[9px] font-extrabold uppercase tracking-wider text-dark-earth/70 dark:text-heritage-cream/70">POSTAL ZIP CODE</label>
+                                <input type="text" id="chk-zip" required placeholder="75008" pattern="[0-9]{4,6}" class="bg-heritage-cream border-2 border-dark-earth/20 rounded-md p-3 text-xs outline-none focus:border-accent-terracotta text-dark-earth font-bold dark:bg-dark-card dark:border-heritage-cream/20 dark:text-heritage-cream">
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full bg-accent-terracotta hover:bg-dark-earth dark:hover:bg-heritage-cream dark:hover:text-dark-bg text-heritage-cream text-xs font-bold tracking-widest uppercase py-4 mt-6 transition duration-300 rounded-xl border-2 border-dark-earth dark:border-heritage-cream shadow-none">CONTINUE TO PAYMENT</button>
+                    </form>
+
+                    <!-- Step 2: Payment Form -->
+                    <form id="checkout-step-2" class="checkout-step hidden space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-serif text-2xl font-black tracking-wide text-dark-earth dark:text-heritage-cream">Credit Transaction</h3>
+                            <span class="text-[9px] font-mono text-purple-600 bg-purple-100/50 border border-purple-200 px-2 py-0.5 rounded uppercase font-bold">🔒 Encrypted SSL</span>
+                        </div>
+                        <div class="flex flex-col space-y-1">
+                            <label class="text-[9px] font-extrabold uppercase tracking-wider text-dark-earth/70 dark:text-heritage-cream/70">CARDHOLDER NAME</label>
+                            <input type="text" id="chk-cardname" required placeholder="Pierre Balmain" class="bg-heritage-cream border-2 border-dark-earth/20 rounded-md p-3 text-xs outline-none focus:border-accent-terracotta text-dark-earth font-bold dark:bg-dark-card dark:border-heritage-cream/20 dark:text-heritage-cream">
+                        </div>
+                        <div class="flex flex-col space-y-1 relative">
+                            <label class="text-[9px] font-extrabold uppercase tracking-wider text-dark-earth/70 dark:text-heritage-cream/70">CARD NUMBER</label>
+                            <input type="text" id="chk-cardnumber" required placeholder="4242 •••• •••• 4242" maxlength="19" class="bg-heritage-cream border-2 border-dark-earth/20 rounded-md p-3 text-xs outline-none focus:border-accent-terracotta text-dark-earth font-bold pr-10 dark:bg-dark-card dark:border-heritage-cream/20 dark:text-heritage-cream">
+                            <span id="chk-cardtype" class="absolute right-3 top-8 text-sm opacity-60">💳</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="flex flex-col space-y-1">
+                                <label class="text-[9px] font-extrabold uppercase tracking-wider text-dark-earth/70 dark:text-heritage-cream/70">EXPIRY DATE</label>
+                                <input type="text" id="chk-cardexpiry" required placeholder="MM/YY" maxlength="5" class="bg-heritage-cream border-2 border-dark-earth/20 rounded-md p-3 text-xs outline-none focus:border-accent-terracotta text-dark-earth font-bold dark:bg-dark-card dark:border-heritage-cream/20 dark:text-heritage-cream">
+                            </div>
+                            <div class="flex flex-col space-y-1">
+                                <label class="text-[9px] font-extrabold uppercase tracking-wider text-dark-earth/70 dark:text-heritage-cream/70">CVV / CVC</label>
+                                <input type="password" id="chk-cardcvv" required placeholder="•••" maxlength="4" class="bg-heritage-cream border-2 border-dark-earth/20 rounded-md p-3 text-xs outline-none focus:border-accent-terracotta text-dark-earth font-bold dark:bg-dark-card dark:border-heritage-cream/20 dark:text-heritage-cream">
+                            </div>
+                        </div>
+                        <div class="flex gap-4 pt-4">
+                            <button type="button" id="btn-checkout-back-shipping" class="border-2 border-dark-earth dark:border-heritage-cream text-dark-earth dark:text-heritage-cream px-6 py-4 text-xs font-bold tracking-widest uppercase rounded-xl hover:bg-dark-earth/10 dark:hover:bg-heritage-cream/10">BACK</button>
+                            <button type="submit" class="flex-grow bg-accent-terracotta hover:bg-dark-earth dark:hover:bg-heritage-cream dark:hover:text-dark-bg text-heritage-cream text-xs font-bold tracking-widest uppercase py-4 transition duration-300 rounded-xl border-2 border-dark-earth dark:border-heritage-cream shadow-none">CONTINUE TO REVIEW</button>
+                        </div>
+                    </form>
+
+                    <!-- Step 3: Order Review Page -->
+                    <div id="checkout-step-3" class="checkout-step hidden space-y-6">
+                        <h3 class="font-serif text-2xl font-black tracking-wide text-dark-earth dark:text-heritage-cream">Valider La Transaction</h3>
+                        <p class="text-xs text-dark-earth/70 dark:text-heritage-cream/70 font-semibold">Please confirm your shipping address and billing summary prior to finalizing transaction.</p>
+                        
+                        <div class="bg-heritage-cream dark:bg-dark-card border-2 border-dark-earth dark:border-heritage-cream rounded-2xl p-5 space-y-3 text-xs text-dark-earth dark:text-heritage-cream">
+                            <div class="flex justify-between border-b-2 border-dark-earth/10 dark:border-heritage-cream/10 pb-2">
+                                <span class="text-dark-earth/70 dark:text-heritage-cream/70 uppercase font-extrabold text-[9px] tracking-wider">DELIVERY TO:</span>
+                                <span id="rev-name" class="font-bold">Pierre Balmain</span>
+                            </div>
+                            <div class="flex justify-between border-b-2 border-dark-earth/10 dark:border-heritage-cream/10 pb-2">
+                                <span class="text-dark-earth/70 dark:text-heritage-cream/70 uppercase font-extrabold text-[9px] tracking-wider">EMAIL LOG:</span>
+                                <span id="rev-email" class="font-bold">pierre@atelier.com</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-dark-earth/70 dark:text-heritage-cream/70 uppercase font-extrabold text-[9px] tracking-wider">STREET DEST:</span>
+                                <span id="rev-address" class="font-bold">75 Champs-Élysées, Paris</span>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <button type="button" id="btn-checkout-back-payment" class="border-2 border-dark-earth dark:border-heritage-cream text-dark-earth dark:text-heritage-cream px-6 py-4 text-xs font-bold tracking-widest uppercase rounded-xl hover:bg-dark-earth/10 dark:hover:bg-heritage-cream/10">BACK</button>
+                            <button id="btn-checkout-submit" class="flex-grow bg-accent-terracotta hover:bg-dark-earth dark:hover:bg-heritage-cream dark:hover:text-dark-bg text-heritage-cream text-xs font-bold tracking-widest uppercase py-4 transition duration-300 rounded-xl border-2 border-dark-earth dark:border-heritage-cream shadow-none">AUTHORIZE & FINALIZE</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Order Confirmation Success screen -->
+                    <div id="checkout-confirm" class="checkout-step hidden flex flex-col items-center justify-center text-center space-y-6 py-6 text-dark-earth dark:text-heritage-cream">
+                        <div class="w-16 h-16 rounded-full bg-green-100 dark:bg-green-950/50 flex items-center justify-center text-green-600 dark:text-green-400 text-3xl animate-bounce">✓</div>
+                        <div class="space-y-2">
+                            <h3 class="font-serif text-3xl font-black tracking-wide text-dark-earth dark:text-heritage-cream">ORDER CONFIRMED</h3>
+                            <p class="text-xs text-dark-earth/70 dark:text-heritage-cream/70 font-semibold">Your curated uniform transaction was authorized successfully.</p>
+                        </div>
+
+                        <div class="bg-heritage-cream dark:bg-dark-card border-2 border-dashed border-dark-earth dark:border-heritage-cream rounded-2xl p-6 w-full max-w-[340px] text-xs text-left space-y-3 font-mono shadow-none">
+                            <div class="flex justify-between">
+                                <span>TRACKING NO:</span>
+                                <strong id="order-ref-no" class="text-accent-terracotta font-bold">#ZAR-098321</strong>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>CARRIER STATUS:</span>
+                                <span class="text-green-600 dark:text-green-400 font-bold">PREPARING VALET</span>
+                            </div>
+                            <div class="border-t-2 border-dark-earth/10 dark:border-heritage-cream/10 pt-2 flex justify-between font-serif font-bold text-sm text-dark-earth dark:text-heritage-cream">
+                                <span>TOTAL CHARGED:</span>
+                                <span id="order-ref-total" class="font-sans text-accent-terracotta font-black">₹0</span>
+                            </div>
+                        </div>
+
+                        <button id="btn-checkout-finish" class="bg-accent-terracotta hover:bg-dark-earth dark:hover:bg-heritage-cream dark:hover:text-dark-bg text-heritage-cream text-xs font-bold tracking-widest uppercase px-8 py-4 w-full max-w-[340px] transition duration-300 rounded-xl border-2 border-dark-earth dark:border-heritage-cream shadow-none">CONTINUE SHOPPING</button>
+                    </div>
+                </div>
+
+                <!-- Right: Summary Dashboard -->
+                <div class="md:col-span-2 bg-heritage-sage/20 dark:bg-dark-card/25 p-8 md:p-10 flex flex-col justify-between border-t md:border-t-0 md:border-l-2 border-dark-earth dark:border-l-heritage-cream">
+                    <div class="space-y-6">
+                        <h4 class="font-serif text-xl font-black tracking-wide text-dark-earth dark:text-heritage-cream">Order Summary</h4>
+                        <!-- Products list container -->
+                        <div id="checkout-summary-items" class="space-y-4 max-h-[280px] overflow-y-auto pr-2">
+                            <!-- Summary list items spawn -->
+                        </div>
+                    </div>
+
+                    <div class="border-t-2 border-dark-earth/10 dark:border-heritage-cream/10 pt-6 mt-6 space-y-3 text-xs font-bold text-dark-earth/70 dark:text-heritage-cream/70">
+                        <div class="flex justify-between">
+                            <span>SUBTOTAL:</span>
+                            <span id="chk-summary-subtotal" class="font-mono text-dark-earth dark:text-heritage-cream font-bold">₹0</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>VALET SHIPPING:</span>
+                            <span class="text-green-600 dark:text-green-400 font-bold uppercase">FREE</span>
+                        </div>
+                        <div class="flex justify-between border-t-2 border-dark-earth/10 dark:border-heritage-cream/10 pt-3 text-sm font-extrabold text-dark-earth dark:text-heritage-cream">
+                            <span>TOTAL:</span>
+                            <span id="chk-summary-total" class="font-mono text-accent-terracotta font-black text-base">₹0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Filter Sidebar for Mobile Drawer (Hidden by default) -->
+    <div id="mobile-filter-overlay" class="fixed inset-0 bg-black/40 z-[100] backdrop-blur-sm hidden animate-fade-in"></div>
+    <div id="mobile-filter-drawer" class="fixed top-0 left-[-100%] w-full max-w-[300px] h-full bg-heritage-cream dark:bg-dark-bg border-r-2 border-dark-earth dark:border-r-heritage-cream z-[110] flex flex-col transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)]">
+        <div class="p-6 border-b-2 border-dark-earth/10 dark:border-heritage-cream/10 flex justify-between items-center bg-heritage-cream dark:bg-dark-bg">
+            <h3 class="font-serif text-2xl font-black tracking-wide text-dark-earth dark:text-heritage-cream">FILTRES</h3>
+            <button id="btn-mobile-filter-close" class="text-2xl text-dark-earth dark:text-heritage-cream opacity-60 hover:opacity-100 transition">&times;</button>
+        </div>
+        <div class="flex-grow p-6 overflow-y-auto" id="mobile-filter-body">
+            <!-- Spawns duplicated filters sidebar for mobile use -->
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-6 left-6 z-[250] flex flex-col gap-3 max-w-sm pointer-events-none">
+        <!-- Toast cards dynamically spawn here -->
+    </div>
+
+    <!-- Global Footer -->
+    <footer class="bg-dark-earth text-heritage-cream mt-auto pt-16 pb-8 border-t border-dark-earth/10 z-20">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-heritage-cream/15 pb-12">
+            <!-- Column 1: Info -->
+            <div class="space-y-4">
+                <span class="font-serif text-2xl font-black tracking-[0.15em] text-heritage-cream">ZARI & CO.</span>
+                <p class="text-heritage-cream/75 text-xs leading-relaxed font-semibold">Traditional Indian craftsmanship blended with contemporary silhouettes. Tailored heritage pieces curated for the luxury Indo-Modern wardrobe.</p>
+            </div>
+            
+            <!-- Column 2: Newsletter subscription -->
+            <div class="space-y-4 md:col-span-2">
+                <span class="text-xs uppercase tracking-widest font-extrabold text-heritage-sage">THE NEW ARRIVALS GAZETTE</span>
+                <p class="text-heritage-cream/75 text-xs leading-relaxed font-semibold">Join our newsletter to receive private catalog archives, bespoke style edits, and collections previews.</p>
+                <form id="newsletter-form" class="flex items-center border-b border-heritage-cream/25 focus-within:border-heritage-sage py-1 mt-2">
+                    <input type="email" required placeholder="ENTER YOUR EMAIL..." class="bg-transparent text-xs tracking-wider placeholder-heritage-cream/50 text-heritage-cream outline-none w-full py-1 font-semibold">
+                    <button type="submit" class="text-xs font-bold uppercase tracking-wider text-heritage-sage hover:text-heritage-cream transition ml-2">SUBSCRIBE</button>
+                </form>
+            </div>
+
+            <!-- Column 3: Social/Support -->
+            <div class="space-y-4">
+                <span class="text-xs uppercase tracking-widest font-extrabold text-heritage-sage">Atelier Services</span>
+                <div class="flex flex-col space-y-2.5 text-xs text-heritage-cream/75 font-semibold">
+                    <a href="#" class="hover:text-heritage-sage transition">Contact Private Client Services</a>
+                    <a href="#" class="hover:text-heritage-sage transition">Sizing Profiles Guide</a>
+                    <a href="#" class="hover:text-heritage-sage transition">Returns & Exchanges</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-6 pt-8 flex flex-col sm:flex-row justify-between items-center text-[10px] text-heritage-cream/50 tracking-wider font-semibold">
+            <span>&copy; 2026 ZARI & CO. INC. ALL RIGHTS RESERVED.</span>
+            <div class="flex space-x-6 mt-4 sm:mt-0 uppercase">
+                <a href="#" class="hover:text-heritage-sage transition">Instagram</a>
+                <a href="#" class="hover:text-heritage-sage transition">Pinterest</a>
+                <a href="#" class="hover:text-heritage-sage transition">Vimeo</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script Entrypoint -->
+    <script src="app.js"></script>
+</body>
+</html>

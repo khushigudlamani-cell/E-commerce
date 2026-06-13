@@ -1,0 +1,245 @@
+/* ==========================================================================
+   ZARI & CO. // Indo-Modern Heritage E-Commerce Stylesheet (Updated Palette)
+   ========================================================================== */
+
+/* Active link markers in Navigation */
+.nav-link {
+    position: relative;
+    padding-bottom: 4px;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background-color: #9A673E; /* accent-terracotta */
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    transform: translateX(-50%);
+}
+
+.nav-link:hover::after,
+.nav-link.active-link::after {
+    width: 100%;
+}
+
+.nav-link.active-link {
+    color: #9A673E !important; /* accent-terracotta */
+}
+
+/* Skeleton Loading Pulsing Effects */
+.skeleton {
+    background: linear-gradient(90deg, #F5F2E6 25%, #E5DFD0 50%, #F5F2E6 75%);
+    background-size: 200% 100%;
+    animation: skeleton-pulse 1.5s infinite;
+}
+
+@keyframes skeleton-pulse {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* Page transitions fade in animation */
+.animate-fade-in {
+    animation: fade-in 0.7s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Sidebar filter size chip active state */
+.size-chip.active-chip {
+    border-color: #4A281A !important; /* text-dark-earth */
+    background-color: #9A673E !important; /* accent-terracotta */
+    color: #F5F2E6 !important; /* bg-heritage-cream */
+}
+
+/* Quiz Step Card selected indicator styles */
+.quiz-card.active-quiz-card {
+    border-color: #4A281A !important;
+    background-color: #9A673E !important; /* accent-terracotta solid */
+    color: #F5F2E6 !important;
+}
+.quiz-card.active-quiz-card h3,
+.quiz-card.active-quiz-card p,
+.quiz-card.active-quiz-card span {
+    color: #F5F2E6 !important;
+}
+
+/* Checkout Step Tab indicator line */
+.checkout-tab {
+    position: relative;
+    padding-bottom: 6px;
+}
+
+.checkout-tab.active-checkout-tab {
+    color: #9A673E !important;
+}
+
+.checkout-tab.active-checkout-tab::after {
+    content: '';
+    position: absolute;
+    bottom: -17px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #9A673E;
+}
+
+/* Toast Notification animations */
+.toast-slide-in {
+    animation: toast-slide 0.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.toast-slide-out {
+    animation: toast-fade 0.35s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes toast-slide {
+    from {
+        transform: translateX(-100%) translateY(0);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0) translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes toast-fade {
+    from {
+        transform: scale(1);
+        opacity: 1;
+    }
+    to {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+}
+
+/* Cart slide-out transition drawer helper */
+#cart-drawer.open {
+    right: 0 !important;
+}
+
+#mobile-filter-drawer.open {
+    left: 0 !important;
+}
+
+/* Custom Scrollbar for Drawer & Overflows */
+::-webkit-scrollbar {
+    width: 4px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(74, 40, 26, 0.15); /* text-dark-earth muted scrollbar */
+    border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(74, 40, 26, 0.3);
+}
+
+/* Premium Floating Product Card Styles */
+.premium-product-card {
+    background-color: rgba(245, 242, 230, 0.4) !important; /* bg-heritage-cream/40 tint */
+    border: 2px solid #4A281A !important; /* sharp border-2 in dark-earth */
+    box-shadow: none !important;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.premium-product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 4px 4px 0px 0px #4A281A !important; /* retro-modern editorial flat shadow */
+    border-color: #4A281A !important;
+}
+
+/* Curated Outfit Quiz Matched Cards lift animation */
+.curated-outfit-card {
+    background-color: rgba(245, 242, 230, 0.4) !important; /* bg-heritage-cream/40 tint */
+    border: 2px solid #4A281A !important; /* sharp border-2 in dark-earth */
+    border-radius: 1.5rem; /* rounded-2xl */
+    box-shadow: none !important;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.curated-outfit-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 4px 4px 0px 0px #4A281A !important; /* retro-modern editorial flat shadow */
+}
+
+/* Palace Arch Inspired Framing Curves */
+.palace-arch-header {
+    border-top-left-radius: 120px 180px;
+    border-top-right-radius: 120px 180px;
+}
+
+.palace-arch-card {
+    border-top-left-radius: 50% 25%;
+    border-top-right-radius: 50% 25%;
+}
+
+/* Form validation styling override */
+input:invalid:focus {
+    border-color: #ff3b30;
+}
+
+/* ==========================================================================
+   Dark Mode Custom Overrides
+   ========================================================================== */
+
+/* Dark Mode Overrides for Premium Cards */
+.dark .premium-product-card {
+    background-color: rgba(59, 62, 54, 0.4) !important; /* dark-card/40 tint */
+    border-color: #F5F2E6 !important; /* ivory border */
+}
+
+.dark .premium-product-card:hover {
+    box-shadow: 4px 4px 0px 0px #F5F2E6 !important; /* ivory flat shadow */
+    border-color: #F5F2E6 !important;
+}
+
+.dark .curated-outfit-card {
+    background-color: rgba(59, 62, 54, 0.4) !important;
+    border-color: #F5F2E6 !important;
+}
+
+.dark .curated-outfit-card:hover {
+    box-shadow: 4px 4px 0px 0px #F5F2E6 !important;
+}
+
+/* Active badges and indicators in Dark Mode */
+.dark .size-chip.active-chip {
+    border-color: #F5F2E6 !important;
+}
+
+.dark .quiz-card.active-quiz-card {
+    border-color: #F5F2E6 !important;
+}
+
+/* Scrollbars in Dark Mode */
+.dark ::-webkit-scrollbar-thumb {
+    background: rgba(245, 242, 230, 0.15) !important;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+    background: rgba(245, 242, 230, 0.3) !important;
+}
